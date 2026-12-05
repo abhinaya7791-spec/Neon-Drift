@@ -2141,7 +2141,8 @@ class NeonDriftEngine {
       });
     }
 
-    startLoop() {
+    // Runs the game update and rendering cycle.
+  startLoop() {
       const tick = (timestamp) => {
         if (!this.lastFrameTime) {
           this.lastFrameTime = timestamp;
