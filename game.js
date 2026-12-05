@@ -99,7 +99,8 @@
   /**
    * Manages game state transitions and subscriber notifications.
    */
-  class GameStateMachine {
+  // Tracks game states and notifies registered listeners.
+class GameStateMachine {
     constructor(initialState = GAME_STATES.MENU) {
       this.current = initialState;
       this.previous = null;
