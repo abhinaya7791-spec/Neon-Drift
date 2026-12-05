@@ -1487,7 +1487,8 @@ class CanvasRenderer {
    * Synchronizes DOM HUD readouts, overlays, and interactive controls.
    * Caches last rendered telemetry strings to avoid redundant DOM writes.
    */
-  class HUDController {
+  // Keeps the game's interface synchronized with gameplay state.
+class HUDController {
     constructor(handlers) {
       this.handlers = handlers;
       this.levelsOpen = false;
