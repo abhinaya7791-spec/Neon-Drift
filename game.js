@@ -783,7 +783,8 @@
    * moving neon blockers, collectibles, car, particles, and HUD overlays.
    * Caches gradients/sprites to minimize per-frame allocations.
    */
-  class CanvasRenderer {
+  // Handles canvas drawing, camera updates, and visual rendering.
+class CanvasRenderer {
     constructor(canvas, container, track) {
       this.canvas = canvas;
       this.container = container;
