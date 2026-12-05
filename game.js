@@ -213,7 +213,8 @@ class InputController {
       return this.keys.has("Space");
     }
   }
-  class NeonTrack {
+  // Builds and manages the racing track geometry and objects.
+class NeonTrack {
     constructor(levelConfig) {
       this.level = levelConfig;
       this.roadHalfWidth = levelConfig.roadHalfWidth;
