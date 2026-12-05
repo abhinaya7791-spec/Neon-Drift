@@ -567,6 +567,7 @@ class NeonTrack {
    * boundary clamping, and obstacle collision support.
    */
   // Controls car movement, steering, and driving behavior.
+// Controls car movement, steering, and driving behavior.
 class NeonCar {
     constructor(track) {
       this.track = track;
