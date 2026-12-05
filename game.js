@@ -566,7 +566,8 @@ class NeonTrack {
    * Top-down neon racing car with smooth physics, arcade drifting,
    * boundary clamping, and obstacle collision support.
    */
-  class NeonCar {
+  // Controls car movement, steering, and driving behavior.
+class NeonCar {
     constructor(track) {
       this.track = track;
       this.radius = 17;
