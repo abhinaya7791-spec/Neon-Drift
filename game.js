@@ -1835,7 +1835,8 @@
    * Main game controller managing both levels, progression, collisions,
    * HUD synchronization, and the requestAnimationFrame loop.
    */
-  class NeonDriftEngine {
+  // Main controller for game state, updates, and rendering.
+class NeonDriftEngine {
     constructor() {
       this.stateMachine = new GameStateMachine(GAME_STATES.MENU);
       this.currentLevelIndex = 0;
