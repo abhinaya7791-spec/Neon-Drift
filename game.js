@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   "use strict";
 
   /**
@@ -147,39 +147,37 @@
       this.keys.clear();
     }
 
+    isInteractiveTarget(target) {
+      return (
+        typeof Element !== "undefined" &&
+        target instanceof Element &&
+        target.closest("input, textarea, select, button, a, [contenteditable='true'], [role='button']") !== null
+      );
+    }
+
     handleKeyDown(event) {
+      if (this.isInteractiveTarget(event.target)) return;
+
       const code = event.code;
 
-      if (
-        code === "ArrowUp" ||
-        code === "ArrowDown" ||
-        code === "ArrowLeft" ||
-        code === "ArrowRight" ||
-        code === "Space"
-      ) {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(code)) {
         event.preventDefault();
       }
 
       if (!event.repeat) {
         if (code === "Escape") {
-          if (this.onCloseModal && this.onCloseModal()) {
-            return;
-          }
-          if (this.onPauseToggle) {
-            this.onPauseToggle();
-          }
+          if (this.onCloseModal && this.onCloseModal()) return;
+          if (this.onPauseToggle) this.onPauseToggle();
           return;
         }
+
         if (code === "KeyP") {
-          if (this.onPauseToggle) {
-            this.onPauseToggle();
-          }
+          if (this.onPauseToggle) this.onPauseToggle();
           return;
         }
+
         if (code === "KeyR") {
-          if (this.onRestart) {
-            this.onRestart();
-          }
+          if (this.onRestart) this.onRestart();
           return;
         }
       }
@@ -211,11 +209,6 @@
       return this.keys.has("Space");
     }
   }
-
-  /**
-   * Closed Catmull-Rom spline neon circuit with cached boundaries,
-   * bounding box metrics, collectibles, and moving neon blockers.
-   */
   class NeonTrack {
     constructor(levelConfig) {
       this.level = levelConfig;
@@ -1649,7 +1642,7 @@
 
     setSelectedLevel(level) {
       this.el.level.textContent = `${level.code} // ${level.name}`;
-      this.el.menuSelectedLevel.textContent = `LVL ${level.code} — ${level.name}`;
+      this.el.menuSelectedLevel.textContent = `LVL ${level.code} â€” ${level.name}`;
       this.el.timerLabel.textContent =
         level.timerMode === "countdown" ? "COUNTDOWN" : "TRAINING TIME";
       this.highlightLevelCard(level.index);
@@ -2498,3 +2491,4 @@
     window.neonDrift = new NeonDriftEngine();
   });
 })();
+
