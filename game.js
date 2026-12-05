@@ -134,7 +134,8 @@
   /**
    * Tracks keyboard state for driving, drifting, boosting, and quick actions.
    */
-  class InputController {
+  // Centralizes keyboard input and gameplay control handling.
+class InputController {
     constructor() {
       this.keys = new Set();
       this.onPauseToggle = null;
