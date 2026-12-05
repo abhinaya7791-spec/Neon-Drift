@@ -2170,7 +2170,8 @@ class NeonDriftEngine {
       this.rafId = window.requestAnimationFrame(tick);
     }
 
-    update(dt) {
+    // Advances gameplay systems using the current frame time.
+  update(dt) {
       const state = this.stateMachine.current;
       const level = this.getCurrentLevel();
       const track = this.getActiveTrack();
