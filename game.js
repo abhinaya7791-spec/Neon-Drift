@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   "use strict";
 
   /**
@@ -90,8 +90,11 @@
   ]);
 
   function clamp(val, min, max) {
-    return Math.max(min, Math.min(max, val));
+  if (!Number.isFinite(val) || !Number.isFinite(min) || !Number.isFinite(max)) {
+    return min;
   }
+  return Math.max(min, Math.min(max, val));
+}
 
   /**
    * Manages game state transitions and subscriber notifications.
